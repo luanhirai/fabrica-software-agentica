@@ -1,34 +1,59 @@
-# Fábrica de Software Agêntica — Codex
+# Fábrica de software agêntica
 
-Projeto demonstrativo da Fábrica em OpenAI Codex e da aplicação Express/EJS `appdemo1`.
+Estudo de desenvolvimento de software com **agentes de IA especializados**. Cada agente cuida de uma etapa, da análise de requisitos aos testes, e uma pessoa aprova a especificação antes de o código ser escrito.
 
-## Features da demonstração
+## Como funciona
 
-1. Exibir data e hora do servidor em pt-BR, no fuso `America/Sao_Paulo`, em vermelho. O horário fica estático até uma nova requisição à página.
-2. Opcionalmente, exibir uma saudação (“bom dia”, “boa tarde” ou “boa noite”) baseada no horário de São Paulo.
+```mermaid
+flowchart LR
+    A[Analista de requisitos] --> B{Aprovação humana}
+    B --> C[Arquiteto]
+    C --> D[Planejador]
+    D --> E[Desenvolvedor]
+    E --> F[Revisor de código]
+    F --> G[QA]
+    G --> H[Pull Request]
+```
 
-As features devem ser trabalhadas em sequência, cada uma em uma branch, começando por uma especificação aprovada e terminando em Pull Request revisado.
+Um orquestrador distribui as tarefas entre os agentes. Há também um agente de documentação, que organiza os registros.
 
-## Rodar a aplicação
+## Regras do processo
 
-```powershell
+- A especificação vem antes do código e precisa de aprovação
+- Cada funcionalidade é feita em uma branch própria
+- As etapas são feitas em sequência e param se alguma falhar
+- O trabalho termina em um Pull Request revisado
+
+## Tecnologias
+
+- **Agentes:** OpenAI Codex e GitHub Spec Kit
+- **Aplicação de demonstração:** Node.js, Express e EJS
+
+A aplicação é simples de propósito: mostra o IP e a hora do servidor e serve de base para testar o processo. As demandas da demonstração estão em [`prompts/demo.md`](prompts/demo.md).
+
+## Como rodar a aplicação
+
+```bash
+git clone https://github.com/luanhirai/fabrica-software-agentica.git
+cd fabrica-software-agentica
 npm install
 npm start
 ```
 
-Abra `http://localhost:3000`. O projeto de origem não define testes automatizados (`npm test` é apenas um placeholder).
+Abra `http://localhost:3000`.
 
-## Fábrica no Codex
+Para usar os agentes, abra o projeto no Codex e siga o [`prompts/orquestrador.md`](prompts/orquestrador.md).
 
-- `AGENTS.md` descreve regras do projeto e o processo aprovado.
-- `.codex/config.toml` habilita subagentes.
-- `.codex/agents/*.toml` contém perfis do Analista de Requisitos, Arquiteto, Planejador, Desenvolvedor, Revisor de Código e QA.
-- `.agents/skills/` contém as skills instaladas do GitHub Spec Kit.
-- `prompts/orquestrador.md` orienta o trabalho do agente principal.
-- `artifacts/task-log.md` registra a execução; `artifacts/slack-pending/` guarda rascunhos individuais para Slack.
+## Estrutura
 
-No Codex, use a sintaxe de skills `$speckit-*` na conversa do agente. Para iniciar uma feature, crie uma branch, rode `$speckit-specify`, resolva dúvidas e aguarde aprovação explícita. Só então avance para plano, tarefas, implementação e revisão.
+```
+AGENTS.md         Regras do projeto e do processo
+.codex/agents/    Perfil de cada agente
+.agents/skills/   Skills do GitHub Spec Kit
+prompts/          Instruções do orquestrador e da demonstração
+artifacts/        Modelos de registro das execuções
+```
 
-## GitHub
+## Autor
 
-O desenvolvimento ocorre neste clone. Não faça commits diretos na branch principal. Abra Pull Request para cada feature e aguarde aprovação antes do merge. O deploy por GitHub Actions depende de um destino e de secrets configurados no repositório.
+Luan Hirai · [LinkedIn](https://br.linkedin.com/in/luan-hirai) · [GitHub](https://github.com/luanhirai)
